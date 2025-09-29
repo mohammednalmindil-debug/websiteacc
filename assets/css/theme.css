@@ -1,0 +1,588 @@
+:root{
+  /* palette */
+  --color-1: #b9dae9;
+  --color-2: #a5c6d5;
+  --color-3: #7ca2b1;
+  --color-4: #4f7f8c; /* primary */
+  --color-5: #2d5b67; /* darkest */
+
+  /* tokens */
+  --bg: #ffffff;
+  --text: #1f2a30;
+  --muted: #5b6b72;
+  --primary: var(--color-4);
+  --primary-600: var(--color-5);
+  --accent: var(--color-2);
+  --soft: var(--color-1);
+  --card-bg:#ffffff;
+  --card-border: 1px solid rgba(45,91,103,.12);
+  --shadow: 0 8px 24px rgba(45,91,103,.12);
+  --shadow-strong: 0 12px 28px rgba(45,91,103,.2);
+  --grad-hero: linear-gradient(180deg, var(--color-4), var(--color-2));
+}
+
+/* Base text & links */
+body{ background:var(--bg); color:var(--text); }
+h1,h2,h3,h4,h5,h6{ color:var(--text); }
+p,.text-muted{ color:var(--muted); }
+a{ color:var(--primary); }
+a:hover{ color:var(--primary-600); }
+
+/* NAV (beats Lava by specificity) */
+.header-area .main-nav .nav li a,
+.header-area .main-nav .nav li a.active,
+.header-area .main-nav .nav li:hover > a{
+  color:var(--text);
+}
+.header-area .main-nav .nav li a.active,
+.header-area .main-nav .nav li a:hover{
+  color:var(--primary);
+}
+
+/* HERO accent word (Lava often colors <em> or <span>) */
+.main-banner .caption h2 em,
+.main-banner .caption h2 span{
+  color:var(--primary);
+}
+
+/* PRIMARY BUTTONS + HOVER (Lava uses .main-button, .filled-button, a.filled-button) */
+.main-button a,
+.main-button,
+.filled-button,
+a.filled-button,
+button.filled-button{
+  background:var(--primary) !important;
+  border-color:var(--primary) !important;
+  color:#fff !important;
+}
+.main-button a:hover,
+.main-button:hover,
+.filled-button:hover,
+a.filled-button:hover,
+button.filled-button:hover{
+  background:var(--primary-600) !important;
+  border-color:var(--primary-600) !important;
+  color:#fff !important;
+}
+
+/* OUTLINE buttons (if present) */
+.outline-button,
+a.outline-button{
+  background:transparent !important;
+  border:1px solid var(--primary) !important;
+  color:var(--primary) !important;
+}
+.outline-button:hover,
+a.outline-button:hover{
+  background:var(--primary) !important;
+  color:#fff !important;
+}
+
+/* Feature cards / generic cards */
+.features-item,
+.card{
+  background:var(--card-bg);
+  border:var(--card-border);
+  box-shadow:var(--shadow);
+}
+.features-item:hover,
+.card:hover{
+  box-shadow:var(--shadow-strong);
+  transform: translateY(-2px);
+  transition:.2s ease;
+}
+.features-item h4{ color:var(--text); }
+.features-item p{ color:var(--muted); }
+
+/* Section headings that used the old brand color inside <em> */
+.section-heading h2 em{ color:var(--primary); }
+
+/* Footer */
+footer{ background: var(--color-5); color:#eaf4f8; }
+footer a{ color:#eaf4f8; opacity:.9; }
+footer a:hover{ opacity:1; }
+
+/* Problem section (if you added it) */
+.problem-principles .problem-hero{ background: var(--grad-hero); }
+.principle .icon{ color: var(--primary-600); }
+
+/* Utilities */
+.badge-primary,.highlight{ background:var(--accent); color:#08303a; }
+
+/* Override Lava's hard-coded colors with higher specificity */
+.header-area .main-nav .nav li a:hover,
+.header-area .main-nav .nav li a.active,
+.header-area .main-nav .nav li:hover a{
+  color:var(--primary) !important;
+}
+
+/* Override Lava button colors */
+a.main-button-slider,
+.main-button-slider{
+  background:var(--primary) !important;
+  color:#fff !important;
+}
+a.main-button-slider:hover,
+.main-button-slider:hover{
+  background:var(--primary-600) !important;
+  color:#fff !important;
+}
+
+/* Override Lava accent colors in headings */
+.welcome-area .header-text h1 em,
+.center-heading h2 em{
+  color:var(--primary) !important;
+}
+
+/* Override Lava gradient backgrounds */
+.welcome-area{
+  background: var(--grad-hero) !important;
+}
+
+/* Override Lava preloader gradient */
+#preloader{
+  background: var(--grad-hero) !important;
+}
+
+/* --- Force site & hero backgrounds to white --- */
+html, body{
+  background:#fff !important;
+}
+
+/* Common Lava hero/selectors: pick what exists in your template */
+.main-banner,
+.hero,
+.header-text,
+.page-heading,
+.banner,
+.section.main-banner {
+  background:#fff !important;
+  background-image:none !important;
+}
+
+/* Some Lava templates paint gradient via ::before/::after shapes */
+.main-banner::before,
+.main-banner::after,
+.hero::before,
+.hero::after {
+  background:none !important;
+  content:''; /* keep layout if needed */
+  opacity:0 !important;   /* hide any remaining tint */
+}
+
+/* If there is a dark overlay layer */
+.main-banner .overlay,
+.hero .overlay,
+.header-text .overlay {
+  background:transparent !important;
+  opacity:0 !important;
+}
+
+/* Ensure hero text colors look correct on white */
+.main-banner .caption h2,
+.hero .caption h2,
+.header-text h2 { color: var(--text) !important; }
+
+.main-banner .caption p,
+.hero .caption p,
+.header-text p { color: var(--muted) !important; }
+
+/* Keep accent word colored */
+.main-banner .caption h2 em,
+.main-banner .caption h2 span { color: var(--primary) !important; }
+
+/* Buttons keep palette */
+.main-button a,
+.main-button,
+.filled-button,
+a.filled-button { background: var(--primary) !important; border-color: var(--primary) !important; color:#fff !important; }
+.main-button a:hover,
+.main-button:hover,
+.filled-button:hover,
+a.filled-button:hover { background: var(--primary-600) !important; border-color: var(--primary-600) !important; color:#fff !important; }
+
+/* === GLOBAL WHITE BACKGROUND RESET === */
+html, body { background:#fff !important; }
+
+/* Common layout wrappers → force white + kill gradients */
+main, header, footer, section, article, aside,
+.container, .container-fluid,
+.section, .content, .content-wrapper,
+.wrapper, .page, .page-wrapper,
+.row, .col, .bg-light, .bg-dark,
+.main-banner, .banner, .hero, .header-text, .page-heading,
+.parallax, .shape, .shape-divider, .wave, .gradient-bg {
+  background:#fff !important;
+  background-color:#fff !important;
+  background-image:none !important;
+}
+
+/* Any decorative overlay layers → hide */
+[class*="overlay"], .overlay,
+.main-banner::before, .main-banner::after,
+.hero::before, .hero::after,
+.header-text::before, .header-text::after,
+.page-heading::before, .page-heading::after,
+.shape::before, .shape::after, .gradient-bg::before, .gradient-bg::after {
+  background:none !important;
+  content:'' !important;
+  opacity:0 !important;
+  box-shadow:none !important;
+}
+
+/* Cards keep white too (no tinted panels) */
+.card, .features-item, .service-item, .pricing-item {
+  background:#fff !important;
+  background-image:none !important;
+}
+
+/* FOOTER also white */
+footer, .site-footer {
+  background:#fff !important;
+  color:#1f2a30; /* readable on white */
+}
+
+/* Keep text colors readable on white */
+h1,h2,h3,h4,h5,h6 { color:#1f2a30 !important; }
+p, .text-muted { color:#5b6b72 !important; }
+
+/* Keep CTA/button/link colors as-is (adjust if you themed them) */
+.main-button, .filled-button, a.filled-button, button.filled-button {
+  color:#fff !important;
+}
+
+/* ===== IMPORTANT EXCLUSIONS =====
+   Do NOT kill real content images that use background-image
+   (team photos, card art, etc.). These classes are preserved. */
+.pro-pic, .team-photo, .card-img, .card-img-top, .avatar, .logo {
+  background-image: inherit !important;   /* keep image */
+  background-size: cover; background-position: center;
+}
+
+/* If any section still looks tinted, add its exact class here: */
+/* .home-hero, .intro-area { background:#fff !important; background-image:none !important; } */
+
+/* Optional: remove stray gradient filters */
+[class*="gradient"], [class*="bg-"] { filter:none !important; }
+
+/* Reduce any leftover drop shadows on sections so white looks flat */
+.section, .banner, .hero, .page-heading { box-shadow:none !important; }
+
+/* END RESET */
+
+/* ========== GLOBAL WHITE BACKGROUND ========== */
+html, body { background:#fff !important; }
+
+/* Force white on common containers and sections */
+*, *::before, *::after {
+  /* Kill any gradient/tint backgrounds everywhere */
+  background-image: none !important;
+}
+
+/* Block-level & layout wrappers */
+main, header, footer, section, article, aside,
+.container, .container-fluid, .row, .col,
+.wrapper, .content, .page, .page-wrapper,
+.section, .banner, .hero, .page-heading,
+.header-text, .main-banner, .parallax, .gradient-bg,
+.shape, .shape-divider, .left-image, .right-image,
+[class*="bg-"], [class*="gradient"], [class*="wave"] {
+  background:#fff !important;
+  background-color:#fff !important;
+  box-shadow:none !important;
+}
+
+/* Kill decorative overlays/shapes that use pseudo-elements */
+.main-banner::before, .main-banner::after,
+.hero::before, .hero::after,
+.header-text::before, .header-text::after,
+.page-heading::before, .page-heading::after,
+.shape::before, .shape::after,
+[class*="gradient"]::before, [class*="gradient"]::after,
+[class*="bg-"]::before, [class*="bg-"]::after,
+[class*="wave"]::before, [class*="wave"]::after,
+[class*="overlay"], .overlay, .overlay::before, .overlay::after {
+  background:none !important;
+  content:'' !important;
+  opacity:0 !important;
+  box-shadow:none !important;
+}
+
+/* Keep REAL content images that use background-image */
+.pro-pic, .team-photo, .card-img, .card-img-top, .logo, .avatar {
+  background-image: inherit !important;
+  background-size: cover; background-position:center;
+}
+
+/* Keep buttons colored (not white) */
+button, .btn, .main-button, .filled-button, a.filled-button {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color:#fff !important;
+}
+button:hover, .btn:hover, .main-button:hover, .filled-button:hover, a.filled-button:hover {
+  background: var(--primary-600) !important;
+  border-color: var(--primary-600) !important;
+}
+
+/* Text colors (readable on white) */
+h1,h2,h3,h4,h5,h6 { color:#1f2a30 !important; }
+p, .text-muted { color:#5b6b72 !important; }
+
+/* Footer with theme colors */
+footer, .site-footer { 
+  background: var(--color-5) !important; 
+  color: #eaf4f8 !important; 
+  padding: 60px 0 40px 0;
+  margin-top: 80px;
+}
+footer a, .site-footer a { 
+  color: #eaf4f8 !important; 
+  opacity: 0.9; 
+  transition: opacity 0.3s ease;
+}
+footer a:hover, .site-footer a:hover { 
+  opacity: 1 !important; 
+}
+
+/* Footer content styling */
+.footer-section {
+  margin-bottom: 30px;
+}
+.footer-section h5 {
+  color: #eaf4f8 !important;
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.footer-section p {
+  color: #eaf4f8 !important;
+  opacity: 0.8;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-links li {
+  margin-bottom: 8px;
+}
+.footer-links a {
+  color: #eaf4f8 !important;
+  opacity: 0.8;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+.footer-links a:hover {
+  opacity: 1 !important;
+}
+
+/* ===== Add any stubborn classes here if something still shows color ===== */
+/* .intro-area, .welcome-area, .home-hero { background:#fff !important; } */
+
+/* ============================================================ */
+
+/* ----- TEAM SECTION SPACING ----- */
+#team.section,
+section#team {
+  padding-top: 64px;              /* space above the whole section */
+  padding-bottom: 64px;           /* keep a nice bottom rhythm */
+}
+
+#team .section-title,
+#team .center-heading,
+#team .section-heading {
+  margin-bottom: 20px;            /* heading block spacing */
+}
+
+#team .team-grid,
+#team .row.cards-row,
+#team .row {                      /* the container that holds the cards */
+  margin-top: 28px !important;    /* key gap between heading and cards */
+}
+
+/* Optional: tighten card-to-card spacing if needed */
+#team .col,
+#team [class*="col-"] { margin-bottom: 28px; }
+
+/* Responsive tweaks */
+@media (max-width: 991.98px){
+  #team.section, section#team { padding-top: 48px; padding-bottom: 48px; }
+  #team .team-grid, #team .row.cards-row, #team .row { margin-top: 24px !important; }
+}
+@media (max-width: 575.98px){
+  #team.section, section#team { padding-top: 40px; padding-bottom: 40px; }
+  #team .team-grid, #team .row.cards-row, #team .row { margin-top: 20px !important; }
+}
+
+/* ========== DEMO BANNER ========== */
+#demo-banner.banner{
+  background:#fff;          /* default: white page */
+  padding: 72px 0;
+}
+#demo-banner .banner__inner{
+  max-width: 980px; margin: 0 auto; position: relative; min-height: 420px;
+}
+#demo-banner .banner__blob{
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+#demo-banner .banner__device{
+  position: relative; width:min(560px, 88vw); margin: 0 auto;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 22px 40px rgba(45,91,67,.25));
+}
+#demo-banner .banner__frame{
+  position: relative; display:block; width:100%; height:auto; pointer-events:none;
+}
+#demo-banner .banner__screen{
+  position:absolute; top:8.6%; left:10.2%; width:79.6%; height:82.2%;
+  object-fit: cover; border-radius:16px;
+}
+
+/* Optional dark variant (similar to screenshot): add .banner--dark to the section */
+#demo-banner.banner--dark{ background:#0f1213; }
+#demo-banner.banner--dark .banner__device{ filter: drop-shadow(0 28px 54px rgba(0,0,0,.45)); }
+
+/* Responsiveness */
+@media (max-width: 991.98px){
+  #demo-banner{ padding: 60px 0; }
+  #demo-banner .banner__inner{ min-height: 380px; }
+}
+@media (max-width: 575.98px){
+  #demo-banner{ padding: 44px 0; }
+  #demo-banner .banner__inner{ min-height: 340px; }
+  #demo-banner .banner__device{ transform: rotate(-10deg); }
+}
+
+/* Reduced-motion: keep it static */
+@media (prefers-reduced-motion: no-preference){
+  #demo-banner .banner__device{ transition: transform .5s ease; }
+  #demo-banner .banner__device:hover{ transform: rotate(-8deg) translateY(-4px); }
+}
+
+/* ---------- HERO: phone image on right ---------- */
+.main-banner,
+.hero,
+.header-text{
+  position: relative;
+  background: #fff !important;     /* force white hero */
+  overflow: hidden;                 /* keep the art inside */
+}
+
+/* decorative phone image */
+.main-banner::after,
+.hero::after,
+.header-text::after{
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: max(0px, (100vw - 1200px) / 2);  /* hug the right edge of content container */
+  transform: translateY(-50%) rotate(-8deg);
+  width: min(520px, 38vw);                /* responsive width */
+  height: auto;
+  aspect-ratio: 520 / 720;                /* keeps proportions if browser supports */
+  background-image: url("assets/images/banner-bg.png"); /* <-- banner-bg here */
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: right center;
+  pointer-events: none;                    /* decorative */
+  z-index: 0;
+}
+
+/* ensure text stays above the image */
+.main-banner .caption,
+.hero .caption,
+.header-text .caption{
+  position: relative;
+  z-index: 1;
+}
+
+/* give left text a comfortable max width so it doesn't collide with the phone */
+.main-banner .caption,
+.hero .caption,
+.header-text .caption{
+  max-width: 640px;
+}
+
+/* Tablet: shrink the phone a bit */
+@media (max-width: 991.98px){
+  .main-banner::after, .hero::after, .header-text::after{
+    width: min(460px, 48vw);
+    transform: translateY(-50%) rotate(-6deg);
+    right: 12px;
+  }
+}
+
+/* Mobile: move the phone below the text (optional) */
+@media (max-width: 575.98px){
+  .main-banner::after, .hero::after, .header-text::after{
+    position: static;
+    display: block;
+    margin: 24px auto 0;
+    transform: rotate(-4deg);
+    width: min(440px, 88vw);
+    aspect-ratio: 520 / 720;
+  }
+}
+
+/* If your hero had any gradient/shape layers, keep them hidden */
+.main-banner::before, .hero::before, .header-text::before{
+  background: none !important;
+  content: "" !important;
+  opacity: 0 !important;
+}
+
+/* === Welcome hero: phone image on the right === */
+.welcome-area{
+  position: relative;
+  background:#fff !important;
+  overflow:hidden;
+  padding:80px 0;
+}
+.welcome-area .header-text{ position:relative; z-index:1; }
+.welcome-area .left-text{ max-width:640px; }
+
+/* Decorative phone image (banner-bg.png) */
+.welcome-area::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  right:max(0px,(100vw - 1200px)/2);   /* align to container's right edge */
+  transform:translateY(-50%) rotate(-8deg);
+  width:min(520px,38vw);
+  aspect-ratio:520/720;
+  background-image:url("assets/images/banner-bg.png") !important;
+  background-repeat:no-repeat !important;
+  background-size:contain !important;
+  background-position:right center !important;
+  opacity:1 !important;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Tablet */
+@media (max-width:991.98px){
+  .welcome-area::after{
+    width:min(460px,48vw);
+    transform:translateY(-50%) rotate(-6deg);
+    right:12px;
+  }
+}
+
+/* Mobile: move image below text */
+@media (max-width:575.98px){
+  .welcome-area{ padding-top:56px; padding-bottom:48px; }
+  .welcome-area::after{
+    position:static;
+    display:block;
+    margin:24px auto 0;
+    transform:rotate(-4deg);
+    width:min(420px,88vw);
+    aspect-ratio:520/720;
+  }
+}
+
+/* If a global scrub killed pseudo-element backgrounds, re-allow ours */
+.welcome-area::after{ background-image:url("assets/images/banner-bg.png") !important; }
